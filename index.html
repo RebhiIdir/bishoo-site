@@ -29,24 +29,25 @@
   img { max-width: 100%; display: block; }
   .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
-  /* Barre du haut en dégradé, puis dégradé léger vers blanc */
+  /* Barre du haut en #F5F5F5 (couleur de la bulle du logo), puis le site dégrade vers le blanc */
   .topbar {
     position: sticky; top: 0; z-index: 20;
-    background: var(--gradient); color: #fff;
-    box-shadow: 0 10px 30px rgba(94, 52, 75, 0.14);
+    background: #F5F5F5; color: var(--text);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 6px 20px rgba(94, 52, 75, 0.06);
   }
   .topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 70px; }
   .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
   .brand img.app-icon { height: 40px; width: 40px; border-radius: 11px; box-shadow: 0 4px 12px rgba(0,0,0,0.18); }
   .brand img.logo { height: 36px; width: auto; max-width: 170px; object-fit: contain; }
   .nav { display: flex; gap: 26px; align-items: center; }
-  .nav a { color: rgba(255,255,255,0.92); text-decoration: none; font-weight: 600; font-size: 15px; }
-  .nav a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+  .nav a { color: var(--text-secondary); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .nav a:hover { color: var(--pink); text-decoration: underline; text-underline-offset: 4px; }
   .nav .cta-nav {
-    background: #fff; color: var(--pink) !important; padding: 10px 20px; border-radius: 999px;
-    box-shadow: 0 6px 16px rgba(0,0,0,0.16); transition: transform .2s ease, filter .2s ease;
+    background: var(--pink); color: #fff !important; padding: 10px 20px; border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(247,37,133,0.30); transition: transform .2s ease, filter .2s ease;
   }
-  .nav .cta-nav:hover { transform: translateY(-1px); filter: brightness(1.03); text-decoration: none; }
+  .nav .cta-nav:hover { transform: translateY(-1px); filter: brightness(1.06); text-decoration: none; }
   @media (max-width: 720px) { .nav a:not(.cta-nav) { display: none; } }
 
   /* Téléphone : le site doit tenir sans défilement horizontal */
@@ -69,7 +70,7 @@
   }
 
   .hero-zone {
-    background: linear-gradient(180deg, #FBE7F2 0%, #FFF7FB 34%, #FFFFFF 78%);
+    background: linear-gradient(180deg, #F5F5F5 0%, #FAFAFA 34%, #FFFFFF 78%);
   }
   .hero { padding: 66px 0 30px; text-align: center; }
   .hero-badge {
@@ -192,7 +193,7 @@
   <div class="container topbar-inner">
     <a class="brand" href="#">
       <img class="app-icon" src="icon.png" alt="BiShoo app icon">
-      <img class="logo" src="logo-white.png" alt="BiShoo">
+      <img class="logo" src="logo.png" alt="BiShoo">
     </a>
     <nav class="nav">
       <a href="#features">Features</a>
