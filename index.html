@@ -5,34 +5,126 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BiShoo — Caisse de poche pour petits commerces</title>
 <meta name="description" content="BiShoo : caisse de poche hors ligne pour petits commerces et salles de jeux. Produits, stock, ventes, salle de jeux, recettes et statistiques — sans compte, sans serveur.">
+<link rel="icon" type="image/png" href="icon.png">
 <style>
-  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; background: #5e344b; color: #ffffff; line-height: 1.55; }
-  main { max-width: 760px; margin: 0 auto; padding: 64px 20px; text-align: center; }
-  .logo { font-size: 56px; font-weight: 800; letter-spacing: -1px; }
-  .logo span { color: #f72585; }
-  p.lead { font-size: 20px; opacity: .92; }
-  ul { text-align: left; max-width: 520px; margin: 32px auto; }
-  .store { display: inline-block; background: #f72585; color: #fff; text-decoration: none; font-weight: 700; padding: 14px 28px; border-radius: 999px; margin-top: 12px; }
-  footer { margin-top: 48px; font-size: 14px; opacity: .85; }
-  footer a { color: #ffd9ea; }
+  :root {
+    --pink: #F72585;
+    --aubergine: #5E344B;
+    --bg: #F6F5F6;
+    --surface: #FFFFFF;
+    --text: #1D1A1C;
+    --text-secondary: #6E6A6D;
+    --line: #E8E5E7;
+    --gradient: linear-gradient(90deg, #F72585 0%, #E970FA 50%, #709BFA 100%);
+  }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; background: var(--bg); color: var(--text); line-height: 1.55; }
+  .strip { height: 6px; background: var(--gradient); }
+
+  /* En-tête : aubergine de marque, logo officiel blanc */
+  header.top { background: var(--aubergine); color: #fff; text-align: center; padding: 44px 20px 52px; }
+  header.top img.logo-white { height: 64px; width: auto; display: block; margin: 0 auto; }
+  header.top img.app-icon { width: 88px; height: 88px; border-radius: 22px; margin-top: 28px; }
+  header.top h1 { font-size: 34px; margin: 18px 0 10px; letter-spacing: -0.5px; }
+  header.top p.lead { font-size: 19px; max-width: 640px; margin: 0 auto; opacity: .92; }
+  .store { display: inline-block; background: var(--pink); color: #fff; text-decoration: none; font-weight: 700; padding: 14px 30px; border-radius: 999px; margin-top: 26px; }
+  .store:hover { filter: brightness(1.08); }
+  .langs { margin-top: 18px; font-size: 14px; opacity: .85; }
+
+  main { max-width: 920px; margin: 0 auto; padding: 40px 20px 16px; }
+  h2 { font-size: 24px; margin: 44px 0 6px; color: var(--aubergine); }
+  .section-note { color: var(--text-secondary); margin: 0 0 18px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .card .badge { display: inline-block; width: 38px; height: 38px; line-height: 38px; text-align: center; border-radius: 12px; background: var(--pink); color: #fff; font-weight: 800; margin-bottom: 12px; }
+  .card h3 { margin: 0 0 8px; font-size: 18px; }
+  .card p { margin: 0; color: var(--text-secondary); }
+
+  .steps { counter-reset: step; }
+  .step { display: flex; gap: 16px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; margin-bottom: 12px; }
+  .step::before { counter-increment: step; content: counter(step); flex: 0 0 34px; height: 34px; line-height: 34px; text-align: center; border-radius: 50%; background: var(--aubergine); color: #fff; font-weight: 700; }
+  .step p { margin: 4px 0 0; }
+  .step strong { color: var(--aubergine); }
+
+  .offline { background: var(--aubergine); color: #fff; border-radius: 16px; padding: 26px 28px; margin-top: 44px; text-align: center; }
+  .offline h2 { color: #fff; margin-top: 0; }
+  .offline p { opacity: .92; max-width: 640px; margin: 0 auto; }
+
+  footer { text-align: center; color: var(--text-secondary); font-size: 14px; padding: 36px 20px 48px; }
+  footer a { color: var(--pink); }
+  footer img.logo-color { height: 34px; width: auto; display: block; margin: 0 auto 14px; }
 </style>
 </head>
 <body>
-<main>
-  <div class="logo">Bi<span>Shoo</span></div>
-  <p class="lead">La caisse de poche pour petits commerces et salles de jeux : encaissez en quelques secondes, suivez votre stock, vos recettes et vos statistiques — sans compte, sans serveur, même hors ligne.</p>
-  <ul>
-    <li>Produits, prix, stock et codes-barres (recherche Open Food Facts facultative)</li>
-    <li>Salle de jeux : chronomètres, minuteurs, jetons, tarifs au prorata</li>
-    <li>Une seule caisse pour tout vendre, statistiques et dépenses incluses</li>
-    <li>Données locales uniquement, sauvegarde dans un seul fichier</li>
-  </ul>
+<div class="strip"></div>
+
+<header class="top">
+  <img class="logo-white" src="logo-white.png" alt="BiShoo">
+  <img class="app-icon" src="icon.png" alt="Icône BiShoo">
+  <h1>Votre caisse de poche, sans compte ni serveur</h1>
+  <p class="lead">BiShoo encaisse en quelques secondes, suit votre stock et vos recettes, et fait tourner votre salle de jeux — le tout sur votre téléphone, même hors ligne.</p>
   <!-- TODO: ce lien deviendra actif le jour de la publication sur Google Play (id = applicationId). -->
   <a class="store" href="https://play.google.com/store/apps/details?id=com.shobi.shobi">Bientôt sur Google Play</a>
-  <footer>
-    <a href="privacy.html">Politique de confidentialité</a> ·
-    Contact : <a href="mailto:bishoo.my.app@gmail.com">bishoo.my.app@gmail.com</a>
-  </footer>
+  <p class="langs">Disponible en français, English, العربية et Español — avec affichage des montants dans la devise de votre commerce.</p>
+</header>
+
+<main>
+  <h2>Une seule caisse pour tout vendre</h2>
+  <p class="section-note">Produits et salle de jeux partagent la même rangée client, le même total et le même encaissement.</p>
+  <div class="grid">
+    <div class="card">
+      <span class="badge">▦</span>
+      <h3>Produits, prix et stock</h3>
+      <p>Ajoutez vos produits avec prix, stock et codes-barres. Le scan caméra lit les codes en continu, et la recherche Open Food Facts (facultative) pré-remplit le nom des produits inconnus.</p>
+    </div>
+    <div class="card">
+      <span class="badge">◷</span>
+      <h3>Salle de jeux intégrée</h3>
+      <p>Chronomètres, minuteurs avec tarif au prorata, jetons et montants libres pour chaque console, PC, billard ou baby-foot — avec alertes douces en fin de partie.</p>
+    </div>
+    <div class="card">
+      <span class="badge">%</span>
+      <h3>Recettes, dépenses et statistiques</h3>
+      <p>Chiffre d’affaires, bénéfice, dépenses mensuelles et bénéfice net, par produit, par catégorie et par équipement — sur la période de votre choix.</p>
+    </div>
+    <div class="card">
+      <span class="badge">✓</span>
+      <h3>Factures et sauvegarde</h3>
+      <p>Chaque vente produit une facture partageable en PDF. Vos données restent sur l’appareil : sauvegarde locale automatique et fichier de sauvegarde unique, à restaurer sur un autre téléphone.</p>
+    </div>
+    <div class="card">
+      <span class="badge">◉</span>
+      <h3>Plusieurs profils, mode Employé</h3>
+      <p>Jusqu’à 10 profils indépendants (un commerce par profil, sa propre devise). Le mode Employé protège le bénéfice et les réglages, avec code secret ou empreinte côté Patron.</p>
+    </div>
+    <div class="card">
+      <span class="badge">⚑</span>
+      <h3>Devises du monde entier</h3>
+      <p>Dinar algérien, euro et dollar, franc CFA, naira, cedi, rand, peso philippin, baht, roupie indonésienne… La devise du profil choisit ses décimales à la saisie comme à l’affichage.</p>
+    </div>
+  </div>
+
+  <h2>Encaisser en trois gestes</h2>
+  <p class="section-note">Conçu pour la vitesse : un commerçant ne doit jamais faire attendre le client.</p>
+  <div class="steps">
+    <div class="step"><p><strong>Ajoutez</strong> des produits (scan ou recherche), des sessions de jeu ou un montant libre — tout se mélange dans la même rangée.</p></div>
+    <div class="step"><p><strong>Touchez « Exact »</strong> ou saisissez la somme remise : la monnaie à rendre s’affiche en direct.</p></div>
+    <div class="step"><p><strong>Encaissez.</strong> Le stock se met à jour, la facture est enregistrée et vos statistiques suivent en temps réel.</p></div>
+  </div>
+
+  <div class="offline">
+    <h2>Hors ligne d’abord</h2>
+    <p>Aucun compte, aucun serveur, aucun abonnement. Tout fonctionne sans connexion ; le réseau ne sert qu’à la recherche facultative de produit par code-barres, que vous pouvez désactiver à tout moment dans les réglages.</p>
+  </div>
 </main>
+
+<footer>
+  <img class="logo-color" src="logo.png" alt="BiShoo">
+  <a href="privacy.html">Politique de confidentialité</a> ·
+  Contact : <a href="mailto:bishoo.my.app@gmail.com">bishoo.my.app@gmail.com</a>
+  <br>© 2026 Idir REBHI — BiShoo
+</footer>
+<div class="strip"></div>
 </body>
 </html>
