@@ -61,7 +61,7 @@
     .hero { padding: 40px 0 22px; }
     .hero p.lead { font-size: 17px; }
     .hero-actions { flex-direction: column; }
-    .hero-actions .btn-primary, .hero-actions .btn-ghost { width: 100%; text-align: center; }
+    .hero-actions .btn-primary, .hero-actions .btn-ghost { width: 100%; text-align: center; white-space: nowrap; }
     section { padding: 40px 0; }
     .aubergine-band { padding: 40px 24px; border-radius: 26px; }
     .feature-card .shot { padding: 16px 16px 0; }
@@ -89,7 +89,7 @@
   .btn-primary {
     background: var(--pink); color: #fff; text-decoration: none; font-weight: 700;
     padding: 15px 32px; border-radius: 999px; box-shadow: 0 12px 26px rgba(247, 37, 133, 0.32);
-    transition: transform .2s ease, filter .2s ease;
+    transition: transform .2s ease, filter .2s ease; white-space: nowrap;
   }
   .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.06); }
   .btn-ghost {
